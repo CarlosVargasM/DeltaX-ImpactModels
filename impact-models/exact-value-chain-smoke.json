@@ -1,0 +1,61 @@
+{
+  "model": "ex-act",
+  "source_repo": "un-fao/exact-django-webapp",
+  "commit": "ef65243887bce8987db7a2a550eb28acbddabdf6",
+  "component": "ValueChain.calculate_emissions",
+  "source_blobs": {
+    "general_functions.py": "5396a6ece6bb8c15b95775207ef0ecf73a4ffcbe",
+    "generalized_modules.py": "e320a7bbdf976dbf86618613c6877ba58fdce8d1",
+    "ghg_emissions_classes.py": "91045eae8e7e1e8549a6801a3bcd5a705cadacff",
+    "ghg_inventory_class.py": "030ceb391a2565b7624c70180e9aff1e45724f8b",
+    "value_chains.py": "919e0916e201da39ed30703e57845da145f5e7d9"
+  },
+  "runtime": "Python 3.12.16; NumPy 2.3.5 (compatibility smoke only; upstream production requires Python 3.11)",
+  "status": "passed",
+  "fixture": "synthetic only, not real emissions",
+  "inputs": {
+    "implementation_time": 5,
+    "capitalization_time": 15,
+    "rate_type": "linear",
+    "delay": 0,
+    "emission_factor_start_default": 0.5,
+    "emission_factor_end_default": 0.5,
+    "input_quantity_start": 100,
+    "input_quantity_end": 80,
+    "activity_type": "ELECTRICITY"
+  },
+  "annual_native_outputs": [
+    49,
+    47,
+    45,
+    43,
+    41,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+  ],
+  "total_native_output": 825,
+  "assertions": [
+    "five original Git blob hashes verified",
+    "20 values",
+    "expected sum 825"
+  ],
+  "limitations": [
+    "not complete EX-ACT application",
+    "no territorial inputs or emissions factors verified",
+    "no production runtime validation",
+    "no personal footprint or credit claim"
+  ]
+}

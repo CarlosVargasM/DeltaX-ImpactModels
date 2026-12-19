@@ -1,6 +1,6 @@
 # Integration contract | FIDA–FAO
 
-Date: 2026-12-19. Independent DeltaX implementation. Source commit, license and runtime are pinned in catalog.json. Submodules reference **original** upstream repositories, not rewrites or copies of their interfaces. No source package has been installed or executed yet. Do not claim FAO/IFAD endorsement.
+Date: 2026-12-19. Independent DeltaX implementation. Source commit, license and runtime are pinned in catalog.json. Submodules reference **original** upstream repositories, not rewrites or copies of their interfaces. EX-ACT ValueChain was smoke-tested using five original, hash-verified files, Python 3.12 (not the prescribed production runtime) and synthetic fixtures only. Full source packages and territorial runs remain pending. Do not claim FAO/IFAD endorsement.
 
 ## Architecture
 - DeltaX-ImpactModels owns source version/metadata, adapters, exact native runtime and evidence validation. Consumers use versioned results; they do not recreate official engines.
@@ -21,3 +21,6 @@ For an IFAD RMF 2.2.13-aligned display, report a documented 20-year project scen
 
 ## Evidence and scope
 Source indicators 2.2.1 supported beneficiaries; 2.2.2 water-related farmland; 2.2.3 training; 2.2.4 rural finance access; 2.2.7 supported members; 2.2.10 climate-resilient land; 2.2.12 adoption; 2.2.13 GHG. Definitions and survey requirements are in RMF metadata and COI guidelines; no implementation implies data exist. SECAP standards in the evidence checklist are summarized from the official source.
+
+## EX-ACT ValueChain adapter
+After initializing the pinned EX-ACT source, run `python3 impact-models/exact_value_chain.py --self-test`. `--input` opens a local JSON object matching the documented native fields; no defaults are inferred for quantities or factors. Compare the native unit and evidence before reporting GHG. The source blob hashes are checked before import. This is a single component, not the complete EX-ACT project assessment.

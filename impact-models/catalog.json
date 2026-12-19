@@ -7,7 +7,7 @@
     "DO",
     "PA"
   ],
-  "status": "source_revision_pinned_not_executed",
+  "status": "four_source_revisions_pinned_exact_component_smoke_passed_other_native_execution_pending",
   "models": [
     {
       "id": "ex-act",
@@ -21,9 +21,10 @@
       "details": "Project baseline/intervention GHG balance; not a personal footprint or observed MRV stock.",
       "source": "https://github.com/un-fao/exact-django-webapp/tree/ef65243887bce8987db7a2a550eb28acbddabdf6",
       "path": "upstream/ex-act",
-      "state": "pinned",
+      "state": "native_value_chain_component_smoke_passed",
       "installation": "pending",
-      "territorial_execution": "not_run"
+      "territorial_execution": "not_run",
+      "smoke_evidence": "exact-value-chain-smoke.json"
     },
     {
       "id": "gleam-x",
