@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-19",
+  "countries": [
+    "SV",
+    "PE",
+    "DO",
+    "PA"
+  ],
+  "status": "source_revision_pinned_not_executed",
+  "models": [
+    {
+      "id": "ex-act",
+      "name": "EX-ACT",
+      "repo": "un-fao/exact-django-webapp",
+      "commit": "ef65243887bce8987db7a2a550eb28acbddabdf6",
+      "version": "1.22.4",
+      "license": "AGPL-3.0-or-later",
+      "runtime": "Python 3.11 / Django 5.2",
+      "entry": "djangoexact/math_model; Django REST API",
+      "details": "Project baseline/intervention GHG balance; not a personal footprint or observed MRV stock.",
+      "source": "https://github.com/un-fao/exact-django-webapp/tree/ef65243887bce8987db7a2a550eb28acbddabdf6",
+      "path": "upstream/ex-act",
+      "state": "pinned",
+      "installation": "pending",
+      "territorial_execution": "not_run"
+    },
+    {
+      "id": "gleam-x",
+      "name": "GLEAM-X",
+      "repo": "un-fao/GLEAM",
+      "commit": "539ed4a7d49c06e4e5d7756eef046a54b3e34f2d",
+      "version": "0.8.0",
+      "license": "AGPL-3.0-only",
+      "runtime": "R >= 4.4.0",
+      "entry": "R package gleam",
+      "details": "Livestock lifecycle emissions; needs real herd, rations, energy and management records.",
+      "source": "https://github.com/un-fao/GLEAM/tree/539ed4a7d49c06e4e5d7756eef046a54b3e34f2d",
+      "path": "upstream/gleam-x",
+      "state": "pinned",
+      "installation": "pending",
+      "territorial_execution": "not_run"
+    },
+    {
+      "id": "cava-analytics",
+      "name": "CAVA Analytics",
+      "repo": "un-fao/CAVAanalytics",
+      "commit": "4d3f0ad607d371a2a4bb8a0479f9ca1538343148",
+      "version": "4.0.7",
+      "license": "Apache-2.0",
+      "runtime": "R >= 3.6.0 / Java / rJava / climate4R",
+      "entry": "R package CAVAanalytics",
+      "details": "Gridded climate analysis and visualization. Data access separate from execution; no remote data calls authorized by this integration.",
+      "source": "https://github.com/un-fao/CAVAanalytics/tree/4d3f0ad607d371a2a4bb8a0479f9ca1538343148",
+      "path": "upstream/cava-analytics",
+      "state": "pinned",
+      "installation": "pending",
+      "territorial_execution": "not_run"
+    },
+    {
+      "id": "cava-python",
+      "name": "CAVA Python",
+      "repo": "un-fao/cavapy",
+      "commit": "1556c61c62e839a571bb03b4399126469451c30e",
+      "version": "2.1.5",
+      "license": "Apache-2.0",
+      "runtime": "Python >= 3.11 / xarray ecosystem",
+      "entry": "Python package cavapy",
+      "details": "Climate data access and processing; do not call remote retrieval until authorized. Set CAVAPY_NO_ANNOUNCEMENTS=1.",
+      "source": "https://github.com/un-fao/cavapy/tree/1556c61c62e839a571bb03b4399126469451c30e",
+      "path": "upstream/cava-python",
+      "state": "pinned",
+      "installation": "pending",
+      "territorial_execution": "not_run"
+    }
+  ],
+  "methodologies": [
+    {
+      "id": "secap",
+      "institution": "IFAD",
+      "source": "https://www.ifad.org/en/social-environment-assessment-procedures",
+      "kind": "assessment framework, not a software engine"
+    },
+    {
+      "id": "ifad-rmf13",
+      "institution": "IFAD",
+      "source": "https://www.ifad.org/en/results-management-framework",
+      "metadata": "https://www.ifad.org/documents/d/new-ifad.org/rmf-metadata-18-11-24",
+      "guidelines": "https://www.ifad.org/es/w/core-outcome-indicators-measurement-guidelines",
+      "kind": "2025–2027 reporting framework, not automatic certification"
+    }
+  ],
+  "policy": {
+    "satellite_sources": [
+      "DeltaX-MRV",
+      "DeltaX-EarthEngine"
+    ],
+    "satellite_downloads": false,
+    "external_climate_downloads": false,
+    "synthetic_operational_values": false,
+    "source_code_licenses": "Preserve upstream licenses separately; any modified AGPL network service must offer corresponding source. Review dependency and data licenses before deployment."
+  },
+  "consumers": {
+    "DeltaX-MRV": [
+      "ex-act",
+      "ifad-rmf13"
+    ],
+    "DeltaX-EarthEngine": [
+      "cava-analytics",
+      "cava-python"
+    ],
+    "DeltaX-ClimateIntelligence": [
+      "cava-analytics",
+      "cava-python",
+      "secap"
+    ],
+    "DeltaX-NaturalResources": [
+      "cava-analytics",
+      "cava-python",
+      "ex-act",
+      "secap"
+    ],
+    "DeltaX-FinancialIntelligence": [
+      "ex-act",
+      "ifad-rmf13",
+      "secap"
+    ],
+    "DeltaX-SocialImpact": [
+      "ifad-rmf13",
+      "secap",
+      "cava-analytics"
+    ],
+    "DeltaX-NatureIntelligence": [
+      "ex-act",
+      "secap"
+    ],
+    "DeltaX-CoffeeProbability": [
+      "ex-act",
+      "cava-analytics",
+      "cava-python",
+      "ifad-rmf13"
+    ],
+    "DeltaX-TreeIntelligence": [
+      "ex-act",
+      "secap"
+    ],
+    "DeltaX-CO2": [
+      "ex-act"
+    ],
+    "DeltaX-Chat": [
+      "ex-act",
+      "gleam-x",
+      "cava-analytics",
+      "cava-python",
+      "secap",
+      "ifad-rmf13"
+    ],
+    "DeltaX-PeopleOps": [
+      "secap",
+      "ifad-rmf13"
+    ],
+    "DeltaX-Meteorology": [
+      "cava-analytics",
+      "cava-python"
+    ],
+    "DeltaX-Territory3D": [
+      "secap"
+    ]
+  },
+  "consumer_state": "proposed routing; do not represent as live integration. No daily weather predictions from CAVA climate projections; no personal travel emission factors from EX-ACT."
+}

@@ -1,0 +1,15 @@
+[submodule "ex-act"]
+	path = upstream/ex-act
+	url = https://github.com/un-fao/exact-django-webapp.git
+
+[submodule "gleam-x"]
+	path = upstream/gleam-x
+	url = https://github.com/un-fao/GLEAM.git
+
+[submodule "cava-analytics"]
+	path = upstream/cava-analytics
+	url = https://github.com/un-fao/CAVAanalytics.git
+
+[submodule "cava-python"]
+	path = upstream/cava-python
+	url = https://github.com/un-fao/cavapy.git

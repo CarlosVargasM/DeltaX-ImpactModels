@@ -1,0 +1,23 @@
+# Integration contract | FIDA–FAO
+
+Date: 2026-12-19. Independent DeltaX implementation. Source commit, license and runtime are pinned in catalog.json. Submodules reference **original** upstream repositories, not rewrites or copies of their interfaces. No source package has been installed or executed yet. Do not claim FAO/IFAD endorsement.
+
+## Architecture
+- DeltaX-ImpactModels owns source version/metadata, adapters, exact native runtime and evidence validation. Consumers use versioned results; they do not recreate official engines.
+- MRV and EarthEngine remain the exclusive sources for satellite observations. Read canonical geometry and coordinates by territory ID; do not copy the masters or publish credentials. No satellite acquisition is initiated here.
+- CAVA historical and projected climate data are independent FAO climate products. Retrieval is disabled by policy until separately permitted. It is not a real-time meteorological forecast. Use archived compatible inputs and document observation vs projection, scenario, time range and units.
+- EX-ACT measures agrifood intervention GHG balance (including scenarios), not individual travel footprint. GLEAM measures livestock supply-chain emissions. Neither is a carbon credit certification or observed CO2 stock. Avoid double counting GLEAM livestock flows inside EX-ACT.
+- SECAP/PESAC is risk screening and evidence assessment, not an executable model; a qualified human assesses applicability, risks and mitigation. IFAD RMF metadata/framework is reporting guidance, not official portfolio reporting by DeltaX.
+
+## Model acceptance
+1. Check exact commit, native dependencies and separate license/data terms. For AGPL preserve notices and provide the corresponding source if required for network use. Apache software notices retained; don't assume input data are Apache-licensed. Do not combine modified AGPL code into proprietary consumer bundles.
+2. After source retrieval approval, initialize the four gitlinks, verify pinned hashes and run official upstream tests in independent native environments; do not call external data APIs. EX-ACT: Python 3.11 pure math tests then Django API/reference fixtures. GLEAM: R 4.4+ and testthat. CAVAanalytics: R and Java; cavapy: Python 3.11 and upstream tests with egress disabled, suppress startup announcements.
+3. Build adapters against actual documented signatures and test representative official examples. Native calculation results must retain input evidence hash, engine commit, run ID, units, period, territory ID, scope, uncertainty and scenario assumptions.
+4. Connect actual observations or verified local records, mark unavailable when evidence is missing. Do not substitute a country average for missing project inputs. User-facing access is restricted to appropriate aggregate data; no personal or confidential records in Pages.
+5. Only then publish a read-only, versioned result manifest and integrate applicable consumers. Catalog consumer mapping is a proposal, not live connectivity. No per-app duplicate engine.
+
+## GHG reporting
+For an IFAD RMF 2.2.13-aligned display, report a documented 20-year project scenario comparison in tCO2e and the equivalent in MtCO2e. Confirm the same system boundary, GWP basis and time horizon. Retain signed differences (negative means increase, not avoided emissions). Never multiply one yearly result by 20 without an accepted scenario. Do not mix MRV stocks with avoided flows. The validation utility is DeltaX reporting logic, not an official FIDA calculation engine and not itself EX-ACT or GLEAM.
+
+## Evidence and scope
+Source indicators 2.2.1 supported beneficiaries; 2.2.2 water-related farmland; 2.2.3 training; 2.2.4 rural finance access; 2.2.7 supported members; 2.2.10 climate-resilient land; 2.2.12 adoption; 2.2.13 GHG. Definitions and survey requirements are in RMF metadata and COI guidelines; no implementation implies data exist. SECAP standards in the evidence checklist are summarized from the official source.
