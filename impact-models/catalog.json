@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "countries": [
     "SV",
     "PE",
     "DO",
     "PA"
   ],
-  "status": "four_source_revisions_pinned_exact_component_smoke_passed_other_native_execution_pending",
+  "status": "ex_act_component_native_and_cava_python_archive_verified_other_native_jobs_running",
   "models": [
     {
       "id": "ex-act",
@@ -21,10 +21,15 @@
       "details": "Project baseline/intervention GHG balance; not a personal footprint or observed MRV stock.",
       "source": "https://github.com/un-fao/exact-django-webapp/tree/ef65243887bce8987db7a2a550eb28acbddabdf6",
       "path": "upstream/ex-act",
-      "state": "native_value_chain_component_smoke_passed",
-      "installation": "pending",
+      "state": "native_value_chain_component_verified_python_3_11",
+      "installation": "native_component_dependencies_installed_in_ci",
       "territorial_execution": "not_run",
-      "smoke_evidence": "exact-value-chain-smoke.json"
+      "smoke_evidence": "exact-value-chain-smoke.json",
+      "native_execution": {
+        "run": 50619135066,
+        "job": 156192563523,
+        "artifact": 17363118132
+      }
     },
     {
       "id": "gleam-x",
@@ -38,7 +43,7 @@
       "details": "Livestock lifecycle emissions; needs real herd, rations, energy and management records.",
       "source": "https://github.com/un-fao/GLEAM/tree/539ed4a7d49c06e4e5d7756eef046a54b3e34f2d",
       "path": "upstream/gleam-x",
-      "state": "pinned",
+      "state": "native_dependencies_in_progress",
       "installation": "pending",
       "territorial_execution": "not_run"
     },
@@ -54,7 +59,7 @@
       "details": "Gridded climate analysis and visualization. Data access separate from execution; no remote data calls authorized by this integration.",
       "source": "https://github.com/un-fao/CAVAanalytics/tree/4d3f0ad607d371a2a4bb8a0479f9ca1538343148",
       "path": "upstream/cava-analytics",
-      "state": "pinned",
+      "state": "native_dependencies_in_progress",
       "installation": "pending",
       "territorial_execution": "not_run"
     },
@@ -70,9 +75,15 @@
       "details": "Climate data access and processing; do not call remote retrieval until authorized. Set CAVAPY_NO_ANNOUNCEMENTS=1.",
       "source": "https://github.com/un-fao/cavapy/tree/1556c61c62e839a571bb03b4399126469451c30e",
       "path": "upstream/cava-python",
-      "state": "pinned",
-      "installation": "pending",
-      "territorial_execution": "not_run"
+      "state": "native_archive_analysis_verified",
+      "installation": "pinned_package_and_dependencies_installed_in_ci",
+      "territorial_execution": "two_existing_sv05_reference_weather_cells_not_cooperative_wide",
+      "native_execution": {
+        "run": 50619135066,
+        "job": 156192563842,
+        "artifact": 17362419210
+      },
+      "result": "results/cava-sv05.json"
     }
   ],
   "methodologies": [
@@ -168,5 +179,5 @@
       "secap"
     ]
   },
-  "consumer_state": "proposed routing; do not represent as live integration. No daily weather predictions from CAVA climate projections; no personal travel emission factors from EX-ACT."
+  "consumer_state": "CAVA Python native result available for read-only integration; other model results remain unavailable. Routing plan is not evidence of active connection."
 }

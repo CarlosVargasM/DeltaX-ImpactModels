@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "model": "cava-python",
+  "model_commit": "1556c61c62e839a571bb03b4399126469451c30e",
+  "engine_function": "cavapy.plot_time_series",
+  "status": "native_archive_analysis",
+  "territory": "SV-05",
+  "country": "SV",
+  "source": "CarlosVargasM/DeltaX-CoffeeProbability",
+  "source_commit": "daeecba46b38033a5525f15db4e1c08311a3eb26",
+  "source_archive": {
+    "repo": "CarlosVargasM/DeltaX-MRV",
+    "run_id": 46325112423,
+    "artifact_id": 15334739337
+  },
+  "period": [
+    "2025-01-01",
+    "2026-04-30"
+  ],
+  "period_kind": "historical_reference_cells",
+  "limitations": "Existing MRV/NASA POWER regional grid cells as documented by CoffeeProbability; not cooperative-wide, not local measurements, not CORDEX climate projections. 2026 incomplete.",
+  "records": [
+    {
+      "cell": "14.000,-88.125",
+      "coordinates": [
+        -88.125,
+        14
+      ],
+      "scope": "Caserío El Tablón; ficha de referencia, 1425 m; ficha de 15 manzanas, no total cooperativa",
+      "input_sha256": "f0c73e9ac9e8c0955bbf30e1f14310ff94f9748ca4f5fe999912f60bb8872dd0",
+      "years": {
+        "2025": {
+          "days": 365,
+          "coverage": "full_year",
+          "native_means": {
+            "T2M": {
+              "value": 23.17115068493148,
+              "unit": "degC"
+            },
+            "T2M_MAX": {
+              "value": 29.041972602739712,
+              "unit": "degC"
+            },
+            "T2M_MIN": {
+              "value": 18.630191780821914,
+              "unit": "degC"
+            },
+            "PRECTOTCORR": {
+              "value": 3.3490410958904087,
+              "unit": "mm/day"
+            }
+          }
+        },
+        "2026": {
+          "days": 120,
+          "coverage": "partial_year",
+          "native_means": {
+            "T2M": {
+              "value": 23.144999999999992,
+              "unit": "degC"
+            },
+            "T2M_MAX": {
+              "value": 30.716250000000006,
+              "unit": "degC"
+            },
+            "T2M_MIN": {
+              "value": 17.524499999999996,
+              "unit": "degC"
+            },
+            "PRECTOTCORR": {
+              "value": 1.8709166666666663,
+              "unit": "mm/day"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cell": "13.500,-88.125",
+      "coordinates": [
+        -88.125,
+        13.5
+      ],
+      "scope": "FTW 2e 2025; punto interior de geometría candidata SV-05; no sede ni límite de propiedad",
+      "input_sha256": "dbc47199fa553a2faf76e8f4555f7c6514bc78ca7e76c9275b1d0018fb4dc3b9",
+      "years": {
+        "2025": {
+          "days": 365,
+          "coverage": "full_year",
+          "native_means": {
+            "T2M": {
+              "value": 27.442410958904095,
+              "unit": "degC"
+            },
+            "T2M_MAX": {
+              "value": 32.45271232876715,
+              "unit": "degC"
+            },
+            "T2M_MIN": {
+              "value": 23.46383561643836,
+              "unit": "degC"
+            },
+            "PRECTOTCORR": {
+              "value": 3.7467945205479456,
+              "unit": "mm/day"
+            }
+          }
+        },
+        "2026": {
+          "days": 120,
+          "coverage": "partial_year",
+          "native_means": {
+            "T2M": {
+              "value": 27.852249999999984,
+              "unit": "degC"
+            },
+            "T2M_MAX": {
+              "value": 34.3995,
+              "unit": "degC"
+            },
+            "T2M_MIN": {
+              "value": 22.75350000000001,
+              "unit": "degC"
+            },
+            "PRECTOTCORR": {
+              "value": 1.9376666666666673,
+              "unit": "mm/day"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "execution": {
+    "workflow_run": 50619135066,
+    "job_id": 156192563842,
+    "artifact_id": 17362419210,
+    "source_commit": "237d4da9d4ce2940c29fc88b38ac01da0a066b13",
+    "verified": "2026-12-20",
+    "verified_means": 16,
+    "validation": "Both original archive SHA-256 hashes and 16 native annual-period means independently verified. No projection."
+  }
+}

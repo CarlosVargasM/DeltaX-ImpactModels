@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-20",
+  "catalog": "../impact-models/catalog.json",
+  "results": [
+    {
+      "id": "cava-python-sv05",
+      "model": "cava-python",
+      "country": "SV",
+      "territory": "SV-05",
+      "status": "native_archive_analysis",
+      "path": "cava-sv05.json",
+      "run": 50619135066,
+      "artifact": 17362419210
+    }
+  ],
+  "no_imputation": true
+}
