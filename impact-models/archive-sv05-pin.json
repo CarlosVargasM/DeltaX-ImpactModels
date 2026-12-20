@@ -1,0 +1,45 @@
+{
+  "repository": "CarlosVargasM/DeltaX-CoffeeProbability",
+  "commit": "daeecba46b38033a5525f15db4e1c08311a3eb26",
+  "manifest": "data/sv05-agronomy-inputs.json",
+  "upstream_archive": {
+    "repo": "CarlosVargasM/DeltaX-MRV",
+    "run_id": 46325112423,
+    "artifact_id": 15334739337
+  },
+  "territory": "SV-05",
+  "period": [
+    "2025-01-01",
+    "2026-04-30"
+  ],
+  "days": 485,
+  "inputs": [
+    {
+      "file": "sv05-weather-14.000,-88.125.csv",
+      "sha256": "f0c73e9ac9e8c0955bbf30e1f14310ff94f9748ca4f5fe999912f60bb8872dd0",
+      "cell": "14.000,-88.125",
+      "coordinates": [
+        -88.125,
+        14
+      ],
+      "roles": [
+        "reference"
+      ],
+      "scope": "Caserío El Tablón; ficha de referencia, 1425 m; ficha de 15 manzanas, no total cooperativa"
+    },
+    {
+      "file": "sv05-weather-13.500,-88.125.csv",
+      "sha256": "dbc47199fa553a2faf76e8f4555f7c6514bc78ca7e76c9275b1d0018fb4dc3b9",
+      "cell": "13.500,-88.125",
+      "coordinates": [
+        -88.125,
+        13.5
+      ],
+      "roles": [
+        "candidate_reference"
+      ],
+      "scope": "FTW 2e 2025; punto interior de geometría candidata SV-05; no sede ni límite de propiedad"
+    }
+  ],
+  "limitations": "Existing MRV/NASA POWER regional grid cells as documented by CoffeeProbability; not cooperative-wide, not local measurements, not CORDEX climate projections. 2026 incomplete."
+}

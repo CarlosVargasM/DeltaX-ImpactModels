@@ -1,0 +1,146 @@
+name: ImpactModels native verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/impact-native.yml'
+      - 'impact-models/**'
+      - '.gitmodules'
+      - 'upstream/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  exact:
+    name: EX-ACT original component (Python 3.11)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: git submodule update --init upstream/ex-act
+      - run: python -m pip install 'numpy==1.24.3' 'matplotlib==3.8.2' Pillow
+      - name: Original component and DeltaX evidence tests, offline
+        run: |
+          mkdir -p evidence
+          bash impact-models/run-offline.sh python impact-models/exact_value_chain.py --self-test | tee evidence/exact-native.json
+          bash impact-models/run-offline.sh python -m unittest discover -s impact-models -v 2>&1 | tee evidence/deltax-tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impact-exact-native
+          path: evidence/
+  gleam:
+    name: GLEAM-X official tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      R_KEEP_PKG_SOURCE: yes
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: git submodule update --init upstream/gleam-x
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4.3'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: upstream/gleam-x
+          extra-packages: any::testthat
+          needs: check
+      - run: R CMD INSTALL upstream/gleam-x
+      - name: Run original tests and pipeline examples with network isolated
+        run: |
+          mkdir -p evidence
+          bash impact-models/run-offline.sh Rscript -e 'testthat::test_local("upstream/gleam-x", filter="run_gleam|emissions_enteric_core", stop_on_failure=TRUE)' 2>&1 | tee evidence/gleam-native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impact-gleam-native
+          path: evidence/
+  cava-r:
+    name: CAVA Analytics original raster test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      R_KEEP_PKG_SOURCE: yes
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: git submodule update --init upstream/cava-analytics
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4.3'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: upstream/cava-analytics
+          extra-packages: any::testthat
+          needs: check
+      - run: R CMD INSTALL upstream/cava-analytics
+      - name: Offline original raster alignment test
+        run: |
+          mkdir -p evidence
+          bash impact-models/run-offline.sh Rscript -e 'options(CAVAanalytics.announcement_checked=TRUE); testthat::test_local("upstream/cava-analytics", filter="chunk-merge", stop_on_failure=TRUE)' 2>&1 | tee evidence/cava-r-native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impact-cava-r-native
+          path: evidence/
+  cava-python:
+    name: CAVA Python original tests and existing SV05 archive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CAVAPY_NO_ANNOUNCEMENTS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: git submodule update --init upstream/cava-python
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install official locked package dependencies
+        working-directory: upstream/cava-python
+        run: |
+          python -m pip install poetry
+          poetry config virtualenvs.in-project true --local
+          poetry install --no-interaction
+      - uses: actions/checkout@v4
+        with:
+          repository: CarlosVargasM/DeltaX-CoffeeProbability
+          ref: daeecba46b38033a5525f15db4e1c08311a3eb26
+          path: existing-archive
+          sparse-checkout: |
+            data/sv05-agronomy-inputs.json
+            data/sv05-weather-archive/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Native CAVA tests and historical archive, offline
+        run: |
+          mkdir -p evidence
+          PY="$PWD/upstream/cava-python/.venv/bin/python"
+          # Original bias correction test uses in-memory observations plus mocked URLs.
+          (cd upstream/cava-python && bash ../../impact-models/run-offline.sh "$PY" -m unittest discover -s tests -p test_bias_correction.py -v) 2>&1 | tee evidence/cava-python-native.log
+          bash impact-models/run-offline.sh "$PY" impact-models/cava_archive.py --archive existing-archive/data/sv05-weather-archive --output evidence/cava-sv05-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impact-cava-python-native
+          path: evidence/
