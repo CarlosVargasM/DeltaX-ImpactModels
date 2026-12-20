@@ -7,7 +7,7 @@
     "DO",
     "PA"
   ],
-  "status": "ex_act_component_native_and_cava_python_archive_verified_other_native_jobs_running",
+  "status": "four_native_jobs_success_cava_python_archive_verified_three_live_source_consumers_committed",
   "models": [
     {
       "id": "ex-act",
@@ -43,9 +43,15 @@
       "details": "Livestock lifecycle emissions; needs real herd, rations, energy and management records.",
       "source": "https://github.com/un-fao/GLEAM/tree/539ed4a7d49c06e4e5d7756eef046a54b3e34f2d",
       "path": "upstream/gleam-x",
-      "state": "native_dependencies_in_progress",
-      "installation": "pending",
-      "territorial_execution": "not_run"
+      "state": "official_full_pipeline_enteric_tests_passed",
+      "installation": "native_package_installed_in_ci",
+      "territorial_execution": "not_run",
+      "native_execution": {
+        "run": 50619135066,
+        "job": 156192563955,
+        "artifact": 17363596075,
+        "assertions": 556
+      }
     },
     {
       "id": "cava-analytics",
@@ -59,9 +65,15 @@
       "details": "Gridded climate analysis and visualization. Data access separate from execution; no remote data calls authorized by this integration.",
       "source": "https://github.com/un-fao/CAVAanalytics/tree/4d3f0ad607d371a2a4bb8a0479f9ca1538343148",
       "path": "upstream/cava-analytics",
-      "state": "native_dependencies_in_progress",
-      "installation": "pending",
-      "territorial_execution": "not_run"
+      "state": "official_raster_alignment_tests_passed",
+      "installation": "native_package_installed_in_ci",
+      "territorial_execution": "not_run",
+      "native_execution": {
+        "run": 50619135066,
+        "job": 156192563817,
+        "artifact": 17363661417,
+        "assertions": 9
+      }
     },
     {
       "id": "cava-python",
@@ -179,5 +191,6 @@
       "secap"
     ]
   },
-  "consumer_state": "CAVA Python native result available for read-only integration; other model results remain unavailable. Routing plan is not evidence of active connection."
+  "consumer_state": "Central CAVA Python result published and read-only consumer code integrated in Chat, ClimateIntelligence and CoffeeProbability. Chat CI passed; remaining browser deployments not verified. Other consumers remain proposed until applicable evidence is available.",
+  "integration_evidence": "impact-models/native-execution-20261220.json"
 }

@@ -8,3 +8,6 @@ Evidence artifacts are produced by four independent jobs. A job not finished or 
 
 For local preparatory check (does not require CAVA):
 `python impact-models/cava_archive.py --archive /path/to/existing/archive --output /tmp/reference.json --reference-only`
+
+## Verified run
+All four jobs completed successfully in [run 50619135066](https://github.com/CarlosVargasM/DeltaX-ImpactModels/actions/runs/50619135066). See `native-execution-20261220.json` for artifact IDs, test counts, and exact limitations. The verified native CAVA result is published at `../results/cava-sv05.json`. No data acquisition was performed; source and packages were initialized, and model execution was network-isolated.

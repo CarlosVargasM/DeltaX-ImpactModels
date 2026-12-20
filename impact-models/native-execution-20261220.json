@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-20",
+  "workflow_run": 50619135066,
+  "execution_commit": "237d4da9d4ce2940c29fc88b38ac01da0a066b13",
+  "jobs": [
+    {
+      "model": "ex-act",
+      "job_id": 156192563523,
+      "artifact_id": 17363118132,
+      "status": "success",
+      "scope": "Original ValueChain smoke in Python 3.11; 7 DeltaX evidence unit tests. Full Django project engine not executed.",
+      "native_component_smoke": 1,
+      "deltax_tests": 7
+    },
+    {
+      "model": "gleam-x",
+      "job_id": 156192563955,
+      "artifact_id": 17363596075,
+      "status": "success",
+      "scope": "Official full pipeline and enteric test filters; example data from official package, not territory data.",
+      "assertions_passed": 556,
+      "failed": 0,
+      "warnings": 0,
+      "skipped": 0
+    },
+    {
+      "model": "cava-analytics",
+      "job_id": 156192563817,
+      "artifact_id": 17363661417,
+      "status": "success",
+      "scope": "Original chunk-raster alignment test; not full climate-change projection.",
+      "assertions_passed": 9,
+      "failed": 0,
+      "warnings": 0,
+      "skipped": 0
+    },
+    {
+      "model": "cava-python",
+      "job_id": 156192563842,
+      "artifact_id": 17362419210,
+      "status": "success",
+      "scope": "Original bias correction test and verified 2-cell historical archive, 16 mean values compared with independent calculation; not future climate projection.",
+      "native_tests": 1,
+      "archive_values_verified": 16,
+      "result": "results/cava-sv05.json"
+    }
+  ],
+  "consumers": [
+    {
+      "repo": "CarlosVargasM/DeltaX-Chat",
+      "commit": "b05449b6b2cf74b2e89c690f23b4a28029328473",
+      "test_workflow": 50619510592,
+      "test_result": "success",
+      "scope": "annual CAVA climate questions from central verified result; personal calculator unchanged"
+    },
+    {
+      "repo": "CarlosVargasM/DeltaX-ClimateIntelligence",
+      "commit": "b8a01651e9000a9c94048685ffec6e9fd6e82da0",
+      "test_result": "shared reader tested locally against actual native artifact; full browser publication not verified",
+      "scope": "read-only CAVA results"
+    },
+    {
+      "repo": "CarlosVargasM/DeltaX-CoffeeProbability",
+      "commit": "98553321db24beb133c971ec31c7bdab20646121",
+      "test_result": "shared reader tested locally against actual native artifact; full browser publication not verified",
+      "scope": "read-only CAVA results"
+    }
+  ]
+}

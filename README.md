@@ -3,8 +3,10 @@
 Central de motores y metodologias FIDA–FAO para DeltaX, iniciativa independiente (sin aval institucional implicito).
 
 ## Estado verificable
-Cuatro revisiones oficiales fijadas como submodulos Git. Los motores originales no han sido modificados. EX-ACT: prueba de un componente nativo superada con archivos originales verificados por hash. Instalacion integral, resto de interfaces nativas y ejecucion territorial pendientes. No se han descargado datos ni ejecutado nuevos procesos satelitales. Catalogo y contrato en `impact-models/`.
+Cuatro revisiones oficiales fijadas como submodulos Git. Verificacion nativa en CI: los cuatro trabajos finalizaron correctamente. EX-ACT: componente ValueChain en Python 3.11; GLEAM-X: 556 aserciones del pipeline y emisiones entericas; CAVA Analytics: 9 aserciones de alineacion de raster; CAVA Python: prueba oficial y calculo real de dos celdas regionales archivadas de San Carlos Dos. No se ejecutaron nuevos procesos de adquisicion satelital ni climatica. No se ha completado aun una evaluacion territorial integral de emisiones o proyecciones. El catalogo y resultados estan en `impact-models/` y `results/`.
 
+- [Evidencia de ejecucion nativa](impact-models/native-execution-20261220.json) · [GitHub Actions](https://github.com/CarlosVargasM/DeltaX-ImpactModels/actions/runs/50619135066)
+- [Resultados CAVA Python, San Carlos Dos](results/cava-sv05.json)
 - [Catalogo y consumidores](impact-models/catalog.json)
 - [Integracion, licencias y ruta de ejecucion](impact-models/INTEGRATION.md)
 - [Marco FIDA y controles](impact-models/ifad.py)
