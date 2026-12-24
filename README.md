@@ -15,7 +15,7 @@ Cuatro revisiones oficiales fijadas como submodulos Git. Verificacion nativa en 
 
 ```sh
 python3 -m unittest discover -s impact-models -v
-# Solo cuando se autorice obtener codigo fuente de terceros y sus dependencias:
+# Para inicializar las revisiones originales fijadas:
 # git submodule update --init -- upstream/ex-act upstream/gleam-x upstream/cava-analytics upstream/cava-python
 # git submodule status
 ```
