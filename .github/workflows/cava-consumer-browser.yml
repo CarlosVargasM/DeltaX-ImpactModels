@@ -1,0 +1,46 @@
+name: CAVA consumer browser validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/cava-consumer-browser.yml
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: CarlosVargasM/DeltaX-ClimateIntelligence
+          path: climate
+      - uses: actions/checkout@v4
+        with:
+          repository: CarlosVargasM/DeltaX-CoffeeProbability
+          path: coffee
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch();
+          try{
+            const page=await browser.newPage();
+            await page.goto('http://127.0.0.1:8765/climate/docs/index.html');
+            await page.waitForSelector('#dx-cava-context',{state:'attached'});
+            await page.evaluate(()=>window.dispatchEvent(new CustomEvent('deltax:cooperative',{detail:{id:'SV-05'}})));
+            await page.waitForFunction(()=>document.querySelectorAll('#dx-cava-context tbody tr').length===4);
+            console.log('Climate',await page.locator('#dx-cava-context').innerText());
+            await page.evaluate(()=>window.dispatchEvent(new CustomEvent('deltax:cooperative',{detail:{id:'SV-01'}})));
+            assert.equal(await page.locator('#dx-cava-context').isVisible(),false);
+            await page.goto('http://127.0.0.1:8765/coffee/index.html');
+            await page.getByRole('button',{name:'El Salvador',exact:true}).click();
+            await page.waitForFunction(()=>document.querySelectorAll('#cavaSummary tbody tr').length===4);
+            console.log('Coffee',await page.locator('#cavaSummary').innerText());
+            await page.getByRole('button',{name:'Perú',exact:true}).click();
+            assert.equal(await page.locator('#cavaSummary tbody tr').count(),0);
+          }finally{await browser.close()}
+          JS
