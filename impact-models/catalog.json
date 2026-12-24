@@ -62,7 +62,7 @@
       "license": "Apache-2.0",
       "runtime": "R >= 3.6.0 / Java / rJava / climate4R",
       "entry": "R package CAVAanalytics",
-      "details": "Gridded climate analysis and visualization. Data access separate from execution; no remote data calls authorized by this integration.",
+      "details": "Gridded climate analysis and visualization. Data access separate from execution; use available numerical source data within authorized scope.",
       "source": "https://github.com/un-fao/CAVAanalytics/tree/4d3f0ad607d371a2a4bb8a0479f9ca1538343148",
       "path": "upstream/cava-analytics",
       "state": "official_raster_alignment_tests_passed",
@@ -84,7 +84,7 @@
       "license": "Apache-2.0",
       "runtime": "Python >= 3.11 / xarray ecosystem",
       "entry": "Python package cavapy",
-      "details": "Climate data access and processing; do not call remote retrieval until authorized. Set CAVAPY_NO_ANNOUNCEMENTS=1.",
+      "details": "Climate data access and processing; reuse archived inputs and retrieve missing authorized numerical data. Set CAVAPY_NO_ANNOUNCEMENTS=1.",
       "source": "https://github.com/un-fao/cavapy/tree/1556c61c62e839a571bb03b4399126469451c30e",
       "path": "upstream/cava-python",
       "state": "native_archive_analysis_verified",
@@ -120,7 +120,7 @@
       "DeltaX-EarthEngine"
     ],
     "satellite_downloads": false,
-    "external_climate_downloads": false,
+    "external_climate_downloads": "available numeric products within authorized scope and source terms; reuse archives first",
     "synthetic_operational_values": false,
     "source_code_licenses": "Preserve upstream licenses separately; any modified AGPL network service must offer corresponding source. Review dependency and data licenses before deployment."
   },
