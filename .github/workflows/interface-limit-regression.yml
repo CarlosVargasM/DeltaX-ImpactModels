@@ -1,0 +1,47 @@
+name: Interface limit regression
+on:
+  push:
+    paths:
+      - .github/workflows/interface-limit-regression.yml
+      - advanced-analysis-ui.mjs
+      - field.html
+      - dist/DeltaX-TerritorialImpact.html
+  workflow_dispatch:
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch();
+          try{
+            for(const path of ['field.html','dist/DeltaX-TerritorialImpact.html']){
+              const page=await browser.newPage();
+              await page.goto('http://127.0.0.1:8765/'+path);
+              await page.waitForFunction(()=>document.querySelector('#advanced-head')?.children.length>0);
+              const reference=page.locator('#source-reference');
+              assert.equal(await reference.getAttribute('maxlength'),null);
+              await reference.fill('https://example.org/'+'a'.repeat(1000));
+              assert.equal((await reference.inputValue()).length,1020);
+              const count=await page.evaluate(()=>{
+                const form=document.querySelector('#advanced-form');
+                const fields={periodo_base:'2024',periodo_actual:'2025',moneda:'USD',fuente:'test',metodo_conteo:'test',hogares_base:'1',hogares_actual:'2',productores_base:'1',productores_actual:'2',valor_agricola_base:'100',valor_agricola_actual:'100',valor_productores_base:'40',valor_productores_actual:'50'};
+                for(const [k,v] of Object.entries(fields))form.elements.namedItem(k).value=v;
+                for(let i=0;i<501;i++){form.elements.namedItem('comunidad').value='Community '+i;form.dispatchEvent(new Event('submit',{cancelable:true}));}
+                return document.querySelector('#advanced-rows').children.length;
+              });
+              assert.equal(count,501);
+              console.log(path,count,'rows, reference 1020 characters');
+              await page.close();
+            }
+          }finally{await browser.close()}
+          JS
