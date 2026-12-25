@@ -16,8 +16,10 @@ class EvidenceTests(unittest.TestCase):
     def test_pinned_models(self):
         self.assertEqual(len(MODEL_PINS), 4)
         self.assertTrue(all(len(x)==40 for x in MODEL_PINS.values()))
+        # Owner policy 2026-12-24: reuse archives first, no blanket download prohibition.
+        # Satellite acquisition stays with DeltaX-MRV and DeltaX-EarthEngine.
         self.assertFalse(CATALOG["policy"]["satellite_downloads"])
-        self.assertFalse(CATALOG["policy"]["external_climate_downloads"])
+        self.assertIn("reuse archives first", CATALOG["policy"]["external_climate_downloads"])
     def test_signed_avoidance(self):
         result = rmf_2213(self.a, self.b)
         self.assertEqual(result["avoided_tco2e"], 40)
