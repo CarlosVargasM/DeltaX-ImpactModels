@@ -121,7 +121,7 @@
       "kind": "Practical guidance; independent DeltaX implementation, not an official native software engine",
       "entry": "impact-models/fao_forest_carbon.py",
       "registry": "impact-models/fao_forest_carbon.sql",
-      "status": "Five-pool primitives and selected FAO recipes; 280 ESA rows reconciled; 20 institutional reference strata, 1950 root sensitivity cases, direct SoilGrids polygon adapter executed (28 geometries, 18 complete modeled and 10 partial); field, time support and production deployment pending",
+      "status": "Five-pool primitives and selected FAO recipes; 280 ESA rows reconciled; 20 institutional reference strata, 1950 root sensitivity cases, direct SoilGrids polygon adapter executed (28 geometries, 18 complete modeled and 10 partial); field, time support and production deployment pending National cartographic reference areas obtained for 28 master territories, DOM scenarios for 19, national root scenarios for 17; GEDI sample comparisons on 816 archived shots, not territorial stocks. Ecozone reference coverage 28/28 (historical FAO FRA 2000 via WRI); GEDI 1,152 geographically narrowed scenario evaluations, no model selected.",
       "validation": "results/fao-forest-carbon-archive-validation.json",
       "source_providers": [
         "DeltaX-MRV",
@@ -147,6 +147,27 @@
         "acquisition_run": 52005687457,
         "artifact": 17933803039,
         "state": "draft_branch_verified"
+      },
+      "stratum_entry": "impact-models/fao_stratum_candidates.py",
+      "stratum_registry": "impact-models/fao_stratum_candidates.sql",
+      "stratum_validation": "results/fao-stratum-candidates.json",
+      "gedi_root_entry": "impact-models/fao_gedi_root_reference.py",
+      "gedi_root_validation": "results/fao-gedi-root-reference.json",
+      "gedi_source": {
+        "repo": "CarlosVargasM/DeltaX-MRV",
+        "commit": "223641cd0a869bc21a270caf6926a99e755bbf4b",
+        "path": "data/gedi-biomass/territories.json",
+        "blob": "058496d2320253cc541ac86253000c5319aee455"
+      },
+      "stratum_provider": {
+        "repo": "CarlosVargasM/DeltaX-EarthEngine",
+        "branch": "soilgrids-ocs-territories-20261226",
+        "path": "data/forest-reference/territories.json",
+        "blob": "dbe3db99dffa65baf374708e6be80dda2ad80a49",
+        "sha256": "c0b715915d237cc484af7657734fe93c01934c8994013964643d9d87f96db5b5",
+        "run": 52009984282,
+        "ecozone": "FAO FRA 2000 processed by WRI; 2010 catalogue failed HTTP 502",
+        "commit": "6399634fdfbe3d79fd8d92a9bc42c36e76320593"
       }
     }
   ],
@@ -234,6 +255,6 @@
       "fao-forest-carbon"
     ]
   },
-  "consumer_state": "Central CAVA Python result published and read-only consumer code integrated in Chat, ClimateIntelligence and CoffeeProbability. Chat CI passed; remaining browser deployments not verified. Other consumers remain proposed until applicable evidence is available. FAO forest-carbon consumer mappings are proposals; read-only MRV ESA archive integration has been tested, SoilGrids reference-point adapter tested on shared EarthEngine archive; polygon-wide soil, compatible field evidence, and production deployment not verified. Update: direct OCS polygon support verified in draft branches for 28 MRV territories (SV/PA), plus four-country reference scenarios. Operational annual five-pool totals and downstream integration remain unverified.",
+  "consumer_state": "Central CAVA Python result published and read-only consumer code integrated in Chat, ClimateIntelligence and CoffeeProbability. Chat CI passed; remaining browser deployments not verified. Other consumers remain proposed until applicable evidence is available. FAO forest-carbon consumer mappings are proposals; read-only MRV ESA archive integration has been tested, SoilGrids reference-point adapter tested on shared EarthEngine archive; polygon-wide soil, compatible field evidence, and production deployment not verified. Update: direct OCS polygon support verified in draft branches for 28 MRV territories (SV/PA), plus four-country reference scenarios. Operational annual five-pool totals and downstream integration remain unverified. National strata and GEDI comparisons executed as conditional research outputs; no consumer deployment or calibration implied.",
   "integration_evidence": "impact-models/native-execution-20261220.json"
 }

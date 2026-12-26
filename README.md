@@ -30,3 +30,7 @@ El proyecto historico TerritorialImpact se preserva, sin cambios, en la rama `le
 - [20 referencias institucionales, 4 países; 1.950 escenarios de raíces](results/fao-reference-validation.json) — no son mediciones territoriales ni captura.
 - [Resultados de sensibilidad sobre 280 registros](results/fao-root-sensitivity.json).
 - [Suelo por polígonos: 28 territorios](results/fao-soil-polygon-validation.json) — 18 completos, 10 parciales; fuente numérica única [EarthEngine PR #7](https://github.com/CarlosVargasM/DeltaX-EarthEngine/pull/7), sin extrapolación. No se combina el stock estático del suelo con mediciones anuales ESA.
+
+### Estratos nacionales y huellas GEDI
+- Cálculo reproducible a partir de [clasificaciones de referencia](results/fao-stratum-candidates.json) y [comparaciones de raíces con GEDI](results/fao-gedi-root-reference.json). Los registros originales permanecen en EarthEngine/MRV.
+- Uso exclusivo de las superficies compatibles; no se asume café bajo sombra por actividad declarada ni se interpreta cobertura urbana como ausencia de árboles. No se publican capturas ni créditos.

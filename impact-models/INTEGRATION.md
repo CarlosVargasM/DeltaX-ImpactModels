@@ -42,3 +42,11 @@ It yields 18 complete modeled soil supports and ten partial supports across the
 28 SV/PA master territories; not annual observations. No source download in
 ImpactModels, no change to MRV, no automatic five-pool total or downstream
 production deployment. See [FAO guide crosswalk](FAO-FOREST-CARBON.md).
+
+National map overlap and GEDI sample comparisons use only numerical provider
+archives. The versioned candidate crosswalk retains uncertain classes, operates
+separately from operational accounting and does not assume a territory's declared
+crop activity describes every polygon. The GEDI adapter reads MRV's actual archived
+shots and applies conditional density calculations, never extrapolates those
+shots and never downloads new satellite data. Soil and inventory references
+still cannot be summed with annual ESA values.

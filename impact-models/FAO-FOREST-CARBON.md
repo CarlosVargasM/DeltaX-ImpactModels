@@ -136,3 +136,70 @@ archive/master includes only these 28 SV/PA territories.
 Updated test count: 54 local tests (including 12 institutional reference tests
 and eight polygon adapter tests). Provider and consumer updates are in separate
 draft PRs; deployed shared SQL and five-pool annual verification are still pending.
+
+## National map strata and GEDI sample comparisons
+
+EarthEngine PR #7 uses the same canonical MRV stable geometry and reads the
+existing MRV MARN feature query implementation and SQL parameter registry.
+The national maps are from the [MARN ecosystems service](https://geoserver.ambiente.gob.sv/server/rest/services/Clasificacion_por_ecosistemas_y_tipos_de_cobertura/FeatureServer/156)
+(undated map and scale not established) and the [MiAMBIENTE 2021 open land-use
+dataset](https://sinia.gob.pa/datos-abiertos-y-geoservicios/) (scale 1:25,000).
+Distinct class areas are intersected in EPSG:6933, same-class overlaps dissolved,
+different-class overlaps excluded as ambiguous. The provider stores only numerical
+areas, provenance and hashes, no new satellite observations, raw vector archive or
+images. See [provider run](https://github.com/CarlosVargasM/DeltaX-EarthEngine/actions/runs/52009414594).
+On the 28 current master territories all had mapped land-cover support. MARN
+labels for San Carlos Dos disagree markedly with the declared coffee/cacao activity;
+only 0.0172 ha of mapped generic coffee, 309.587 ha annual crop, 113.241 ha mapped
+sugarcane. This is an undated reference discrepancy, not a current farming census,
+not proof of land-use change, and not grounds for replacing authorized geometry.
+Map classes for BioMuseo are urban; this does not exclude individual trees.
+
+The SQL `fao_stratum_candidates.sql` defines explicit candidate crosswalks to
+the four-country reference register. In particular generic coffee is not assigned
+shade coffee; the mapped reference scenario does not assign gallery forest to
+broadleaf unless an explicit documented equivalence is added. The adapter
+`fao_stratum_candidates.py` reconciles area partitions and geometry hashes,
+then computes conditional reference densities on matched areas only and leaves
+unknown support unestimated. 19 territories have conditional deadwood/litter
+reference scenarios and 17 have conditional roots via the national inventory.
+The source map and national inventory periods are distinct: these are reference
+scenarios, not territorial measurements or annual results.
+
+```sh
+python impact-models/fao_stratum_candidates.py --archive /path/to/DeltaX-EarthEngine/data/forest-reference/territories.json --spatial-validation results/fao-forest-carbon-archive-validation.json --out results/fao-stratum-candidates.json
+python impact-models/fao_gedi_root_reference.py --gedi /path/to/DeltaX-MRV/data/gedi-biomass/territories.json --spatial-validation results/fao-forest-carbon-archive-validation.json --strata results/fao-stratum-candidates.json --out results/fao-gedi-root-reference.json
+```
+
+GEDI L4A v2.1 existing MRV numerical archive, Git blob
+`058496d2320253cc541ac86253000c5319aee455` and SHA-256
+`267d5795dda423a63b05ba69a77cc143a26d7a5240d2fc727a81750dcfcfb1bc`:
+816 shots, 23 territories with shots (99 in SV-05), no new acquisitions. Each
+shot uses its own AGBD and the appropriate biomass-class factor under conditional
+root-model scenarios, preserving date and source error information in aggregated
+sample statistics. Fully covered mapped ecological zones can narrow
+the candidate menu; forest origin and local applicability remain unresolved.
+The samples are not area-weighted or annual estimates and no extrapolation,
+territorial roots total, capture or credit is generated. Cairns is a separate model
+reference for Panama, not an automatically selected forest model.
+
+The direct FAO GEZ 2010 catalog returned HTTP 502; no bypass. The public
+[WRI carbon-budget source](https://github.com/wri/carbon-budget/blob/master/constants_and_names.py)
+provides a processed **FAO FRA 2000** vector (2018 processing), explicitly an older
+ecological reference, not the 2010 dataset. The first provider run identified field
+GEZ_TERM; correction in [retry 52009984282](https://github.com/CarlosVargasM/DeltaX-EarthEngine/actions/runs/52009984282)
+reused all 28 national land-cover partitions unchanged and retrieved GEZ separately.
+The verified ZIP artifact 17935921790 hash is
+`905dc0dcf1eb970f39cb0971f7082e85a6df62283558d8e9fe5526307c165106`.
+The provider's numeric archive blob is `dbe3db99dffa65baf374708e6be80dda2ad80a49`,
+SHA-256 `c0b715915d237cc484af7657734fe93c01934c8994013964643d9d87f96db5b5`.
+Each of the 28 areas has classified ecological-zone support. SV-05 is split
+between 315.342379 ha dry and 173.337675 ha moist deciduous ecological zones;
+these are broad potential ecological regions, not current actual forest areas.
+Using the zone menus, 1,152 conditional root-density cases on the 816 GEDI
+footprints were evaluated. No automatic selection, no satellite acquisition and
+no field-verified root stock. 68 local tests passed; the production deployment
+and direct FAO 2010 source remain unverified.
+
+Final shared provider archive commit:
+`6399634fdfbe3d79fd8d92a9bc42c36e76320593` (EarthEngine draft PR #7).
