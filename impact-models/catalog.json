@@ -121,18 +121,33 @@
       "kind": "Practical guidance; independent DeltaX implementation, not an official native software engine",
       "entry": "impact-models/fao_forest_carbon.py",
       "registry": "impact-models/fao_forest_carbon.sql",
-      "status": "Selected main FAO recipes and five-pool calculation implemented and unit tested; Spanish PDF retrieved and core equations verified; ESA AGB reconciled on 280 rows; SoilGrids point adapter executed on 24/28 points, not territorial totals; remaining field evidence and production deployment pending",
+      "status": "Five-pool primitives and selected FAO recipes; 280 ESA rows reconciled; 20 institutional reference strata, 1950 root sensitivity cases, direct SoilGrids polygon adapter executed (28 geometries, 18 complete modeled and 10 partial); field, time support and production deployment pending",
       "validation": "results/fao-forest-carbon-archive-validation.json",
       "source_providers": [
         "DeltaX-MRV",
         "DeltaX-EarthEngine",
         "DeltaX-TreeIntelligence",
         "DeltaX-NatureIntelligence",
-        "SoilGrids (shared EarthEngine numeric archive; reference-point adapter executed)"
+        "SoilGrids (shared EarthEngine numeric point and direct OCS polygon archives; adapters executed)"
       ],
       "recipe_entry": "impact-models/fao_forest_recipes.py",
       "soilgrids_entry": "impact-models/fao_soilgrids.py",
-      "soilgrids_validation": "results/fao-soilgrids-reference-points.json"
+      "soilgrids_validation": "results/fao-soilgrids-reference-points.json",
+      "reference_entry": "impact-models/fao_reference_stock.py",
+      "reference_registry": "impact-models/fao_reference_stock.sql",
+      "reference_validation": "results/fao-reference-validation.json",
+      "root_sensitivity": "results/fao-root-sensitivity.json",
+      "soil_polygon_entry": "impact-models/fao_soil_polygon.py",
+      "soil_polygon_validation": "results/fao-soil-polygon-validation.json",
+      "soil_polygon_provider": {
+        "repo": "CarlosVargasM/DeltaX-EarthEngine",
+        "commit": "ed1c36edd24c2e2d6ef2177a3d21716f38020997",
+        "path": "data/soilgrids/ocs-territories.json",
+        "pull_request": 7,
+        "acquisition_run": 52005687457,
+        "artifact": 17933803039,
+        "state": "draft_branch_verified"
+      }
     }
   ],
   "policy": {
@@ -219,6 +234,6 @@
       "fao-forest-carbon"
     ]
   },
-  "consumer_state": "Central CAVA Python result published and read-only consumer code integrated in Chat, ClimateIntelligence and CoffeeProbability. Chat CI passed; remaining browser deployments not verified. Other consumers remain proposed until applicable evidence is available. FAO forest-carbon consumer mappings are proposals; read-only MRV ESA archive integration has been tested, SoilGrids reference-point adapter tested on shared EarthEngine archive; polygon-wide soil, compatible field evidence, and production deployment not verified.",
+  "consumer_state": "Central CAVA Python result published and read-only consumer code integrated in Chat, ClimateIntelligence and CoffeeProbability. Chat CI passed; remaining browser deployments not verified. Other consumers remain proposed until applicable evidence is available. FAO forest-carbon consumer mappings are proposals; read-only MRV ESA archive integration has been tested, SoilGrids reference-point adapter tested on shared EarthEngine archive; polygon-wide soil, compatible field evidence, and production deployment not verified. Update: direct OCS polygon support verified in draft branches for 28 MRV territories (SV/PA), plus four-country reference scenarios. Operational annual five-pool totals and downstream integration remain unverified.",
   "integration_evidence": "impact-models/native-execution-20261220.json"
 }

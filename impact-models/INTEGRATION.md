@@ -33,3 +33,12 @@ Noncommercial technological research, territorial, climate, environmental, agric
 See [method and input contract](FAO-FOREST-CARBON.md). ImpactModels owns independently implemented carbon accounting; MRV/EarthEngine remain satellite observation providers. Read existing archives by current master ID and geometry digest. SoilGrids, inventory and species providers must supply numerical inputs with compatible area, date, units and provenance. No complete five-pool result or downstream production integration may be claimed until those inputs are supplied and verified.
 
 The SoilGrids adapter is executed against EarthEngine’s existing point archive; those point-only results have a distinct schema and cannot enter territorial five-pool sums. For complete soil accounting use representative polygon-scale sampling and correction where applicable. Selected field recipes now accept measurement records; obtain actual field evidence before operational use.
+
+The newer institutional reference module and polygon adapter have actual archive
+execution evidence. The four national inventory sources support conditional
+reference scenarios without guessing missing field input. EarthEngine PR #7 owns
+the single direct OCS source archive, read by ImpactModels' `fao_soil_polygon.py`.
+It yields 18 complete modeled soil supports and ten partial supports across the
+28 SV/PA master territories; not annual observations. No source download in
+ImpactModels, no change to MRV, no automatic five-pool total or downstream
+production deployment. See [FAO guide crosswalk](FAO-FOREST-CARBON.md).

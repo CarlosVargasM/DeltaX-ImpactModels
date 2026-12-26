@@ -67,3 +67,72 @@ Source: EarthEngine `data/soilgrids/territories.json`, shared archive Git blob `
 ## Remaining verification
 
 Obtain representative biomass-class and biome inputs for roots, independently measured deadwood and litter, polygon-wide or representative soil stock data including coarse fragments, and validate full five-pool estimates against independent records. Implement additional annex alternatives as needed. Deploy into the shared SQL result registry and wire the consumers. Preserve institutional sources and licenses; do not describe partial integration as finalized.
+
+## Institutional inventory references and root sensitivity (executed)
+
+The independent reference registry `fao_reference_stock.sql` has 20 strata in four
+countries, 11 IPCC 2019 Americas root factors and seven dead-organic-matter
+reference factors. `fao_reference_stock.py` evaluates component densities on a
+caller-specified hypothetical area, separately from the operational accounting.
+The idempotent migration reuses the authorized existing SQL registry via
+`--shared-db`; no second persistent DB. No country mean is used as a territorial
+measurement or as an unexplained default.
+
+| Source | Scope and caveat |
+|---|---|
+| [El Salvador MARN INB 2017–2018](https://visorsima.ambiente.gob.sv/storage/ecosistema_documentos/1/WjvY6Ap5pMKIwQAX3lqEwPLvs2Gs4thhOBIbmVET.pdf) | Four strata including shade coffee. Table 105 component sum 608.61 vs reported 608.56 t CO2/ha; soil to 20 cm, not 30. |
+| [Panama INFC](https://transparencia-climatica.miambiente.gob.pa/wp-content/uploads/2022/10/Nivel-de-Referencia-Forestal-de-Panama.pdf) | Nine strata; Table 14 p.61 apparent overlap of MOM subtotal and its wood/litter components. Retain source total only for traceability; never add MOM twice. Eq.7 p.54 Cairns root model. |
+| [Peru SERFOR INFFS](https://repositorio.serfor.gob.pe/bitstream/SERFOR/906/1/SERFOR%202020%20INFFS%20Informe%20de%20Resultados%20del%20Panel%201.pdf) | Six ecozones; fallen wood is not the entire deadwood pool. Hidromorphic AGB discrepancy in chapter vs figure 41 left unset. |
+| [Dominican Republic FRA 2020](https://sinia.ambiente.gob.do/documentacion/descarga/recursosforestales-evaluacionrecursosforestales-2020/EvaluacionRecursosForestales_2020.pdf) | National forest mean; 2018 inventory and 30 cm SOC. Repeated reported values are not a historical annual series. |
+| [IPCC 2019 Ch.4](https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch04_Forest%20Land.pdf), [Ch.2](https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch02_Generic%20Methods.pdf) | Ecological/biomass-class-specific root factors (table 4.4) and DOM (table 2.2). No automatic forest type assignment. |
+
+```sh
+python impact-models/fao_reference_stock.py --all-profiles
+python impact-models/fao_reference_stock.py --profile sv_shade_coffee --area-ha 1
+python impact-models/fao_reference_stock.py --esa-archive /path/to/verified/esa.json --validation results/fao-forest-carbon-archive-validation.json
+```
+
+[Validation summary](../results/fao-reference-validation.json) and [root
+sensitivity calculations](../results/fao-root-sensitivity.json): 280 reconciled
+ESA annual records, 1,670 IPCC root scenarios and 280 Cairns variants; no selected
+model. The input ESA archive stays in MRV. A nonlinear root equation evaluated
+on a territory-mean AGB is only a homogeneous-unit approximation, not a sum of
+cell-level roots. Neither forest stratum nor coverage of that stratum is verified
+for SV-05, so the calculations cannot supply operational roots.
+
+## Shared direct SoilGrids polygon stock (executed)
+
+EarthEngine [PR #7](https://github.com/CarlosVargasM/DeltaX-EarthEngine/pull/7)
+acquired direct ISRIC OCS 0–30 cm (`ocs_0-30cm_mean`, raw tC/ha) from the
+[product](https://maps.isric.org/generated/soilgrids/ocs.html) with an independent
+pH soil mask and area intersection over the canonical MRV geometry. The provider
+archive is versioned at commit `ed1c36edd24c2e2d6ef2177a3d21716f38020997`
+(path `data/soilgrids/ocs-territories.json`, blob
+`093b2752fd697f9bd7b4d05dc5ba6f1493597b3c`, SHA-256
+`780f8b10549200db4ad63398c4bc2889bb7c79ffaf7fc4f69f8d0b9e8e4b36df`).
+GitHub [run 52005687457](https://github.com/CarlosVargasM/DeltaX-EarthEngine/actions/runs/52005687457)
+passed five provider tests and acquisition; the downloaded artifact 17933803039
+ZIP hash was verified against GitHub. No stored raster or duplicate archive.
+ISRIC source DOI 10.5194/soil-7-217-2021, CC BY 4.0.
+
+```sh
+python impact-models/fao_soil_polygon.py --earthengine-root /path/to/DeltaX-EarthEngine --spatial-validation results/fao-forest-carbon-archive-validation.json --out results/fao-soil-polygon-validation.json
+```
+
+[Actual conversion results](../results/fao-soil-polygon-validation.json):
+28/28 geometries (25 SV and three PA), 18 complete modeled coverage, 10 partial, zero
+unavailable. Adapter validates master/territorial geometry digest, area accounting,
+coverage, direct-stock product identity, depth, density and stock arithmetic. The
+direct product already accounts for coarse fragments; no second correction or
+extrapolation of unobserved cells. For SV-05, coverage 484.479324 of 488.680054 ha
+(99.140393%); modeled covered SOC 27,612.830468 tC = 101,247.045051 t CO2 stock.
+Whole-territory stock remains null. SoilGrids is a static 250 m prediction with no
+joint uncertainty estimate here, not a dated measurement or capture; cannot add
+to the annual ESA 2024 figure or convert to credits. The original point archive
+remains separately labeled; it is not a substitute for the direct polygon stock.
+Peru and Dominican Republic references are not territorial runs: current MRV
+archive/master includes only these 28 SV/PA territories.
+
+Updated test count: 54 local tests (including 12 institutional reference tests
+and eight polygon adapter tests). Provider and consumer updates are in separate
+draft PRs; deployed shared SQL and five-pool annual verification are still pending.

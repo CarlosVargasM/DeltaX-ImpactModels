@@ -25,3 +25,8 @@ El proyecto historico TerritorialImpact se preserva, sin cambios, en la rama `le
 ## Carbono forestal — metodología FAO/IPCC
 
 [Implementación independiente DeltaX, cinco reservorios](impact-models/FAO-FOREST-CARBON.md). Motor, registro SQL versionado y pruebas: biomasa aérea, raíces, madera muerta, hojarasca y carbono orgánico del suelo. La reconciliación aritmética de 280 registros anuales ESA de 28 territorios de MRV está documentada en [resultados de validación](results/fao-forest-carbon-archive-validation.json). No equivale a validación de campo u homologación FAO; la guía original se recuperó y se cotejaron recetas principales. Se ejecutó el [adaptador numérico SoilGrids](results/fao-soilgrids-reference-points.json) para 24 de 28 puntos, sin extrapolar al territorio; faltan datos compatibles para los reservorios restantes y el despliegue productivo. MRV y EarthEngine conservan su papel de proveedores satelitales.
+
+### Ampliación de referencias y suelo
+- [20 referencias institucionales, 4 países; 1.950 escenarios de raíces](results/fao-reference-validation.json) — no son mediciones territoriales ni captura.
+- [Resultados de sensibilidad sobre 280 registros](results/fao-root-sensitivity.json).
+- [Suelo por polígonos: 28 territorios](results/fao-soil-polygon-validation.json) — 18 completos, 10 parciales; fuente numérica única [EarthEngine PR #7](https://github.com/CarlosVargasM/DeltaX-EarthEngine/pull/7), sin extrapolación. No se combina el stock estático del suelo con mediciones anuales ESA.
