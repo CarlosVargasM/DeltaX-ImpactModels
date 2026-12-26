@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - .github/workflows/cava-consumer-browser.yml
+permissions:
+  contents: read
 jobs:
   browser:
     runs-on: ubuntu-24.04
