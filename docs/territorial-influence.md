@@ -2,7 +2,7 @@
 Referencia conceptual: infografía Ciencia Ambiental, Área de influencia componente por componente, 30-11-2026, compartida por el usuario. Sus umbrales y cifras mineras ilustrativas no son parámetros agrícolas.
 
 ## Alcance
-25 cooperativas salvadoreñas completas y territorios reales de El Salvador, República Dominicana y Perú (países documentados en la rama AFCIA/WFP existente). No pilotos de 1, 10 ni otra superficie; no truncar polígonos. Resolver territorios mediante identificadores y versiones del registro existente; nunca solicitar coordenadas al usuario como flujo normal. No inventar límites ni convertir centroides en predios. Las pruebas unitarias usan geometrías sintéticas exclusivamente para verificar software, no para producir resultados de campo.
+todas las cooperativas del maestro de DeltaX-MRV y territorios reales de El Salvador, República Dominicana y Perú (países documentados en la rama AFCIA/WFP existente). No pilotos de 1, 10 ni otra superficie; no truncar polígonos. Resolver territorios mediante identificadores y versiones del registro existente; nunca solicitar coordenadas al usuario como flujo normal. No inventar límites ni convertir centroides en predios. Las pruebas unitarias usan geometrías sintéticas exclusivamente para verificar software, no para producir resultados de campo.
 
 ## Integración con motores existentes
 - EarthEngine, Satellite, GeoVerify: geometrías, cobertura, relieve, fechas, resolución y procedencia.
