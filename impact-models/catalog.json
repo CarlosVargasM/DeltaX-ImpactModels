@@ -121,15 +121,18 @@
       "kind": "Practical guidance; independent DeltaX implementation, not an official native software engine",
       "entry": "impact-models/fao_forest_carbon.py",
       "registry": "impact-models/fao_forest_carbon.sql",
-      "status": "five-pool calculation primitives implemented and unit tested; full FAO text not verified; ESA AGB arithmetic reconciled on 280 archived rows; remaining pools need compatible evidence",
+      "status": "Selected main FAO recipes and five-pool calculation implemented and unit tested; Spanish PDF retrieved and core equations verified; ESA AGB reconciled on 280 rows; SoilGrids point adapter executed on 24/28 points, not territorial totals; remaining field evidence and production deployment pending",
       "validation": "results/fao-forest-carbon-archive-validation.json",
       "source_providers": [
         "DeltaX-MRV",
         "DeltaX-EarthEngine",
         "DeltaX-TreeIntelligence",
         "DeltaX-NatureIntelligence",
-        "SoilGrids (shared numerical source, adapter pending)"
-      ]
+        "SoilGrids (shared EarthEngine numeric archive; reference-point adapter executed)"
+      ],
+      "recipe_entry": "impact-models/fao_forest_recipes.py",
+      "soilgrids_entry": "impact-models/fao_soilgrids.py",
+      "soilgrids_validation": "results/fao-soilgrids-reference-points.json"
     }
   ],
   "policy": {
@@ -216,6 +219,6 @@
       "fao-forest-carbon"
     ]
   },
-  "consumer_state": "Central CAVA Python result published and read-only consumer code integrated in Chat, ClimateIntelligence and CoffeeProbability. Chat CI passed; remaining browser deployments not verified. Other consumers remain proposed until applicable evidence is available. FAO forest-carbon consumer mappings are proposals; read-only MRV ESA archive integration has been tested, no deployment or other-pool source adapters verified.",
+  "consumer_state": "Central CAVA Python result published and read-only consumer code integrated in Chat, ClimateIntelligence and CoffeeProbability. Chat CI passed; remaining browser deployments not verified. Other consumers remain proposed until applicable evidence is available. FAO forest-carbon consumer mappings are proposals; read-only MRV ESA archive integration has been tested, SoilGrids reference-point adapter tested on shared EarthEngine archive; polygon-wide soil, compatible field evidence, and production deployment not verified.",
   "integration_evidence": "impact-models/native-execution-20261220.json"
 }

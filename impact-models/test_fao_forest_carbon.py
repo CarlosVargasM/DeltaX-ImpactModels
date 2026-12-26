@@ -111,8 +111,8 @@ class ForestCarbonTest(unittest.TestCase):
             registry(db)
             registry(db)
             with sqlite3.connect(db) as c:
-                self.assertEqual(c.execute("SELECT count(*) FROM forest_carbon_constant_registry").fetchone()[0],6)
-                self.assertEqual(c.execute("SELECT count(*) FROM forest_carbon_method_registry").fetchone()[0],6)
+                self.assertEqual(c.execute("SELECT count(*) FROM forest_carbon_constant_registry").fetchone()[0],23)
+                self.assertEqual(c.execute("SELECT count(*) FROM forest_carbon_method_registry").fetchone()[0],11)
     def test_no_second_database(self):
         with tempfile.TemporaryDirectory() as temp:
             p=Path(temp)/"absent.sqlite"

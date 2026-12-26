@@ -31,3 +31,5 @@ Noncommercial technological research, territorial, climate, environmental, agric
 ## Forest carbon (FAO/IPCC)
 
 See [method and input contract](FAO-FOREST-CARBON.md). ImpactModels owns independently implemented carbon accounting; MRV/EarthEngine remain satellite observation providers. Read existing archives by current master ID and geometry digest. SoilGrids, inventory and species providers must supply numerical inputs with compatible area, date, units and provenance. No complete five-pool result or downstream production integration may be claimed until those inputs are supplied and verified.
+
+The SoilGrids adapter is executed against EarthEngine’s existing point archive; those point-only results have a distinct schema and cannot enter territorial five-pool sums. For complete soil accounting use representative polygon-scale sampling and correction where applicable. Selected field recipes now accept measurement records; obtain actual field evidence before operational use.

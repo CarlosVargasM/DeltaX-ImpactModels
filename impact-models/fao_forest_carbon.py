@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 POOLS = ("aboveground", "belowground", "deadwood", "litter", "soil")
 VERSION = "1"
-GUIDE = "https://doi.org/10.4060/ce2704en"
+GUIDE = "https://doi.org/10.4060/ce2704es"
 
 def number(value, key, minimum=0, maximum=None):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
@@ -54,6 +54,8 @@ def fraction(value, key):
 
 def calculate(record, shared_db=None):
     """One spatial/temporal support, with explicit missing pools and source references."""
+    from fao_forest_recipes import (inventory_density, deadwood_density, litter_density,
+                                    organic_matter_density, carbon_fraction)
     constants, methods = registry(shared_db)
     factor = constants["co2_molecular_mass"] / constants["c_molecular_mass"]
     territory = text(record.get("territory_id"), "territory_id")
@@ -82,8 +84,28 @@ def calculate(record, shared_db=None):
             raise ValueError("Pool and territory scope differ")
         value = None
         dry = None
+        details = {}
         if method == "dry_biomass" and pool != "soil":
             dry = number(p.get("dry_biomass_t"), "dry_biomass_t")
+        elif method == "fao_aboveground_inventory" and pool == "aboveground":
+            dry = inventory_density(p.get("individuals"),constants)*area
+            cf = carbon_fraction(p,constants,"fao_living_cf")
+            value = dry*cf
+            details = {"carbon_fraction":cf}
+        elif method == "fao_deadwood_components" and pool == "deadwood":
+            dry_ha,c_ha,components = deadwood_density(p.get("components"),constants)
+            dry,value = dry_ha*area,c_ha*area
+            details = {"components":components}
+        elif method == "fao_litter_sample" and pool == "litter":
+            dry = litter_density(p,constants)*area
+            # Guide permits two factors; choice is explicit.
+            cf = carbon_fraction(p,constants)
+            value = dry*cf
+            details = {"carbon_fraction":cf,"unit_audit":"t/m3; no additional 0.001"}
+        elif method == "fao_soil_organic_matter" and pool == "soil":
+            density,layers = organic_matter_density(p.get("layers"),constants)
+            value = density*area
+            details = {"layers":layers,"coarse_fragment_corrected":all(x["coarse_fragment_corrected"] for x in layers)}
         elif method == "root_ratio" and pool == "belowground":
             if agb is None:
                 result[pool] = {"status": "unavailable", "carbon_t": None, "co2_stock_t": None,
@@ -117,8 +139,9 @@ def calculate(record, shared_db=None):
         if dry is not None:
             if pool == "aboveground":
                 agb = dry
-            text(p.get("factor_reference"), "factor_reference")
-            value = dry * fraction(p.get("carbon_fraction"), "carbon_fraction")
+            if value is None:
+                text(p.get("factor_reference"), "factor_reference")
+                value = dry * fraction(p.get("carbon_fraction"), "carbon_fraction")
         sd = p.get("carbon_sd_t")
         if sd is not None:
             sd = number(sd, "carbon_sd_t")
@@ -127,7 +150,7 @@ def calculate(record, shared_db=None):
         result[pool] = dict(status="estimated", carbon_t=value, co2_stock_t=value * factor,
                             carbon_sd_t=sd, dry_biomass_t=dry, method=method,
                             method_reference=methods[method]["reference"], source_reference=source,
-                            input=p)
+                            input=p, recipe_details=details)
     available = [p for p in result.values() if p["carbon_t"] is not None]
     subtotal = sum(p["carbon_t"] for p in available) if available else None
     complete = len(available) == len(POOLS)
@@ -135,7 +158,7 @@ def calculate(record, shared_db=None):
     # bound, and never imply the bound covers unquantified sources of error.
     sd_bound = sum(p["carbon_sd_t"] for p in available) if available and all(p["carbon_sd_t"] is not None for p in available) else None
     return dict(schema="deltax.forest-carbon/1", implementation="independent_DeltaX_IPCC_primitives",
-        fao_guide=GUIDE, guide_full_text_verified=False, method_version=VERSION,
+        fao_guide=GUIDE, guide_full_text_verified=True, guide_coverage="selected main recipes, not all annex alternatives", method_version=VERSION,
         territory_id=territory, geometry_sha256=geometry, period=period, area_ha=area,
         scope=record.get("scope"), source_row_status=record.get("source_row_status"),
         source_coverage_pct=record.get("source_coverage_pct"), pools=result, complete=complete, available_pools=len(available),
@@ -170,7 +193,12 @@ def stock_difference(previous, current):
         if not ia.get("source_product") and ia["source_reference"] != ib["source_reference"]:
             delta[pool] = None
             continue
-        if pool == "soil" and ia["method"] == "soil_layers":
+        if ia["method"].startswith("fao_"):
+            ref=ia.get("comparison_method_reference")
+            if not ref or ref != ib.get("comparison_method_reference"):
+                delta[pool]=None
+                continue
+        if pool == "soil" and ia["method"] in ("soil_layers","fao_soil_organic_matter"):
             if [(l["top_cm"],l["bottom_cm"]) for l in ia["layers"]] != [(l["top_cm"],l["bottom_cm"]) for l in ib["layers"]]:
                 delta[pool] = None
                 continue
