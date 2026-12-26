@@ -21,3 +21,7 @@ python3 -m unittest discover -s impact-models -v
 ```
 
 El proyecto historico TerritorialImpact se preserva, sin cambios, en la rama `legacy-territorial-impact-20261219`; su version integrada sigue en DeltaX-SocialImpact. La interfaz historica y los workflows existentes no se han reemplazado en esta fase.
+
+## Carbono forestal — metodología FAO/IPCC
+
+[Implementación independiente DeltaX, cinco reservorios](impact-models/FAO-FOREST-CARBON.md). Motor, registro SQL versionado y pruebas: biomasa aérea, raíces, madera muerta, hojarasca y carbono orgánico del suelo. La reconciliación aritmética de 280 registros anuales ESA de 28 territorios de MRV está documentada en [resultados de validación](results/fao-forest-carbon-archive-validation.json). No equivale a validación de campo u homologación FAO; la guía completa no se ha cotejado todavía y los demás reservorios no se estiman sin evidencia compatible. MRV y EarthEngine conservan su papel de proveedores satelitales.

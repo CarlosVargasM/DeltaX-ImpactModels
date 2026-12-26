@@ -27,3 +27,7 @@ After initializing the pinned EX-ACT source, run `python3 impact-models/exact_va
 
 ## Project purpose
 Noncommercial technological research, territorial, climate, environmental, agricultural and financial analysis, pilots and demonstrations. This is not cadastral or legal ownership certification. Use canonical territorial geometries with their provenance and limitations; do not impose legal boundary validation as a general analytical prerequisite.
+
+## Forest carbon (FAO/IPCC)
+
+See [method and input contract](FAO-FOREST-CARBON.md). ImpactModels owns independently implemented carbon accounting; MRV/EarthEngine remain satellite observation providers. Read existing archives by current master ID and geometry digest. SoilGrids, inventory and species providers must supply numerical inputs with compatible area, date, units and provenance. No complete five-pool result or downstream production integration may be claimed until those inputs are supplied and verified.

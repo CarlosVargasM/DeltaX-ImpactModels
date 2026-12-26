@@ -112,6 +112,24 @@
       "metadata": "https://www.ifad.org/documents/d/new-ifad.org/rmf-metadata-18-11-24",
       "guidelines": "https://www.ifad.org/es/w/core-outcome-indicators-measurement-guidelines",
       "kind": "2025–2027 reporting framework, not automatic certification"
+    },
+    {
+      "id": "fao-forest-carbon",
+      "institution": "FAO / IPCC",
+      "source": "https://doi.org/10.4060/ce2704en",
+      "spanish": "https://doi.org/10.4060/ce2704es",
+      "kind": "Practical guidance; independent DeltaX implementation, not an official native software engine",
+      "entry": "impact-models/fao_forest_carbon.py",
+      "registry": "impact-models/fao_forest_carbon.sql",
+      "status": "five-pool calculation primitives implemented and unit tested; full FAO text not verified; ESA AGB arithmetic reconciled on 280 archived rows; remaining pools need compatible evidence",
+      "validation": "results/fao-forest-carbon-archive-validation.json",
+      "source_providers": [
+        "DeltaX-MRV",
+        "DeltaX-EarthEngine",
+        "DeltaX-TreeIntelligence",
+        "DeltaX-NatureIntelligence",
+        "SoilGrids (shared numerical source, adapter pending)"
+      ]
     }
   ],
   "policy": {
@@ -147,12 +165,14 @@
     "DeltaX-FinancialIntelligence": [
       "ex-act",
       "ifad-rmf13",
-      "secap"
+      "secap",
+      "fao-forest-carbon"
     ],
     "DeltaX-SocialImpact": [
       "ifad-rmf13",
       "secap",
-      "cava-analytics"
+      "cava-analytics",
+      "fao-forest-carbon"
     ],
     "DeltaX-NatureIntelligence": [
       "ex-act",
@@ -162,7 +182,8 @@
       "ex-act",
       "cava-analytics",
       "cava-python",
-      "ifad-rmf13"
+      "ifad-rmf13",
+      "fao-forest-carbon"
     ],
     "DeltaX-TreeIntelligence": [
       "ex-act",
@@ -177,7 +198,8 @@
       "cava-analytics",
       "cava-python",
       "secap",
-      "ifad-rmf13"
+      "ifad-rmf13",
+      "fao-forest-carbon"
     ],
     "DeltaX-PeopleOps": [
       "secap",
@@ -189,8 +211,11 @@
     ],
     "DeltaX-Territory3D": [
       "secap"
+    ],
+    "DeltaX-AI": [
+      "fao-forest-carbon"
     ]
   },
-  "consumer_state": "Central CAVA Python result published and read-only consumer code integrated in Chat, ClimateIntelligence and CoffeeProbability. Chat CI passed; remaining browser deployments not verified. Other consumers remain proposed until applicable evidence is available.",
+  "consumer_state": "Central CAVA Python result published and read-only consumer code integrated in Chat, ClimateIntelligence and CoffeeProbability. Chat CI passed; remaining browser deployments not verified. Other consumers remain proposed until applicable evidence is available. FAO forest-carbon consumer mappings are proposals; read-only MRV ESA archive integration has been tested, no deployment or other-pool source adapters verified.",
   "integration_evidence": "impact-models/native-execution-20261220.json"
 }
